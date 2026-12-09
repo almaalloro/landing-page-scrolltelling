@@ -1,6 +1,6 @@
 /* MyWay — scrollytelling, level 1 ("barely there")
    Elements fade in and rise a few pixels the first time they scroll into view.
-   The hero is left alone on purpose. Each reveal plays once.
+   The hero is left alone on purpose. Reveals replay each time an element re-enters view, scrolling up or down.
    Respects prefers-reduced-motion (handled in CSS) and degrades to fully visible content without JS.
 
    To raise the intensity later, tweak --reveal-distance / --reveal-duration in styles.css,
@@ -65,14 +65,16 @@
     return;
   }
 
-  const io = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('is-in');
-      io.unobserve(entry.target);
-    }
+  // Show when it comes into view (either direction)...
+  const show = new IntersectionObserver((entries) => {
+    for (const entry of entries) if (entry.isIntersecting) entry.target.classList.add('is-in');
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
 
-  targets.forEach((el) => io.observe(el));
+  // ...and reset only once it is fully off screen, so it replays on the next pass without ever fading out in view.
+  const reset = new IntersectionObserver((entries) => {
+    for (const entry of entries) if (!entry.isIntersecting) entry.target.classList.remove('is-in');
+  }, { threshold: 0 });
+
+  targets.forEach((el) => { show.observe(el); reset.observe(el); });
   root.classList.add('reveal-ready');
 })();

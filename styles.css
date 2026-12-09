@@ -325,6 +325,54 @@ section { padding: clamp(80px, 10vw, 136px) 0; }
 .reveal-ready .rule-orn[data-reveal]:not(.is-in)::after { transform: scaleX(0); transform-origin: left; }
 .reveal-ready .rule-orn[data-reveal]:not(.is-in) { transform: none; }
 
+/* How it works title: focus pull per word, then a playback line */
+.title-film .w {
+  display: inline-block;
+  transition:
+    opacity 0.9s var(--reveal-ease) var(--wd, 0s),
+    filter 1.2s var(--reveal-ease) var(--wd, 0s),
+    transform 0.9s var(--reveal-ease) var(--wd, 0s);
+}
+.reveal-ready .title-film[data-reveal]:not(.is-in) { opacity: 1; transform: none; }
+.reveal-ready .title-film:not(.is-in) .w { opacity: 0; filter: blur(6px); transform: translateY(6px); }
+.film-line {
+  display: block;
+  position: relative;
+  width: min(240px, 50%);
+  height: 1px;
+  margin-top: 6px;
+  background: rgba(15, 26, 48, 0.16);
+}
+.film-line::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform-origin: left;
+  transition: transform 1.8s cubic-bezier(0.45, 0, 0.25, 1) var(--ld, 0s);
+}
+.film-line::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: left 1.8s cubic-bezier(0.45, 0, 0.25, 1) var(--ld, 0s), opacity 0.4s ease var(--ld, 0s);
+}
+.reveal-ready .title-film:not(.is-in) + .film-line::before { transform: scaleX(0); }
+.reveal-ready .title-film:not(.is-in) + .film-line::after { left: 0; opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready .title-film:not(.is-in) .w { opacity: 1; filter: none; transform: none; }
+  .title-film .w, .film-line::before, .film-line::after { transition: none !important; }
+  .reveal-ready .title-film:not(.is-in) + .film-line::before { transform: none; }
+  .reveal-ready .title-film:not(.is-in) + .film-line::after { left: 100%; opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal-ready [data-reveal],
   .reveal-ready [data-reveal]:not(.is-in) { opacity: 1; transform: none; transition: none; }

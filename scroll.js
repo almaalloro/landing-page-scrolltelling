@@ -11,7 +11,7 @@
   // [selector, options]  — stagger: delay between siblings (s); x: horizontal drift (px); delay: base delay (s)
   const groups = [
     ['.statement .wrap > *', { stagger: 0.12 }],
-    ['.head > *', { stagger: 0.08 }],
+    ['.head > :not(.title-film):not(.film-line)', { stagger: 0.08 }],
     ['.proc__img', {}],
     ['.proc:nth-child(odd) .proc__card', { x: 18, delay: 0.15 }],
     ['.proc:nth-child(even) .proc__card', { x: -18, delay: 0.15 }],
@@ -24,6 +24,26 @@
   ];
 
   const targets = [];
+
+  /* "From photos to a finished film." — words come into focus one by one, like a lens pulling focus,
+     then a hairline plays across underneath like a film's progress bar. */
+  const title = document.querySelector('#how-title');
+  if (title) {
+    const words = title.textContent.trim().split(/\s+/);
+    title.setAttribute('aria-label', words.join(' '));
+    title.innerHTML = words
+      .map((w, i) => `<span class="w" aria-hidden="true" style="--wd:${(0.15 + i * 0.09).toFixed(2)}s">${w}</span>`)
+      .join(' ');
+    title.classList.add('title-film');
+    const line = document.createElement('span');
+    line.className = 'film-line';
+    line.setAttribute('aria-hidden', 'true');
+    line.style.setProperty('--ld', `${(0.15 + words.length * 0.09 + 0.15).toFixed(2)}s`);
+    title.after(line);
+    title.setAttribute('data-reveal', '');
+    targets.push(title);
+  }
+
   for (const [selector, opts] of groups) {
     const seen = new Map(); // stagger restarts within each parent
     document.querySelectorAll(selector).forEach((el) => {

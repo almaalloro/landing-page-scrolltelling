@@ -22,6 +22,7 @@ An internet connection is needed for the fonts (Cormorant Garamond and Manrope, 
 ## Design
 
 - Colours: dark blue `#0F1A30`, off-white `#E4E1DA`
+- Accent: tea rose `#D8918B` (`--rose` in `styles.css`), kept to small details only: labels and numerals on dark blue, fine lines, icons. It's too light for text on the off-white sections.
 - Headlines: Cormorant Garamond. Body and interface: Manrope.
 - Style: "Heritage Keepsake" with a clean AgeTech finish, for an upper-middle-class American retiree audience.
 

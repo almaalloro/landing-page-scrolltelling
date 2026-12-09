@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MyWay — turn a lifetime of photos into films</title>
-  <meta name="description" content="MyWay is an AI creative companion for later life. Residents talk to Frank, and their photos become short films their families can watch anywhere.">
+  <title>MyWay — turn a lifetime of photos into a film</title>
+  <meta name="description" content="MyWay is a creative companion for later life. Residents talk with Frank, and their photographs become short films their families can watch anywhere.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700;900&family=Noto+Sans+Hebrew:wght@400;700;900&display=swap">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
   <header class="site-header">
     <div class="wrap">
-      <a class="wordmark" href="#top">MyWay</a>
+      <a class="brand" href="#top"><span class="seal" aria-hidden="true">M</span><b>MyWay</b></a>
       <nav class="nav" aria-label="Main">
         <a href="#how">How it works</a>
         <a href="#films">Films</a>
@@ -27,19 +27,14 @@
   <main id="top">
 
     <!-- 1 · HERO -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__media">
-        <video class="hero__video" src="media/hero.mp4" poster="media/hero-poster.jpg"
-               autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-        <div class="hero__overlay">
-          <div class="wrap">
-            <h1 id="hero-title" class="display">A lifetime of photos.<br>Now a film.</h1>
-          </div>
-        </div>
-      </div>
-      <div class="hero__intro wrap">
-        <p class="label"><span class="sq">AI</span> Creative companion for later life</p>
-        <p class="lead">Residents talk to Frank, a warm, voice-first AI companion, and their memories become short films their families can watch anywhere.</p>
+    <section class="hero on-ink" aria-labelledby="hero-title">
+      <video class="hero__video" src="media/hero.mp4" poster="media/hero-poster.jpg"
+             autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <div class="wrap">
+        <p class="label">A creative companion for later life</p>
+        <h1 id="hero-title" class="serif h1">A lifetime of photos.<br><em>Now a film.</em></h1>
+        <div class="rule-orn" aria-hidden="true"><span></span></div>
+        <p class="lead">You talk, Frank listens, and the photographs you've kept for decades become a short film your family will treasure.</p>
         <div class="hero__actions">
           <a class="btn btn--solid" href="#demo">Book a demo</a>
           <a class="btn" href="#how">See how it works</a>
@@ -48,73 +43,75 @@
     </section>
 
     <!-- 2 · PROBLEM -->
-    <section class="problem band" aria-label="Why MyWay">
+    <section class="statement band" aria-label="Why MyWay">
       <div class="wrap">
-        <p class="statement">After retirement, many people lose their role, their audience and their voice. <span>A lifetime of memories goes untold.</span></p>
+        <p class="label" style="opacity:.75">Why MyWay</p>
+        <p class="serif">After retirement, many people lose their role, their audience and their voice. A lifetime of memories goes untold.</p>
+        <div class="rule-orn" aria-hidden="true"><span></span></div>
       </div>
     </section>
 
     <!-- 3 · HOW IT WORKS -->
     <section id="how" aria-labelledby="how-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="head">
           <p class="label">How it works</p>
-          <h2 id="how-title" class="h2">From photos to a finished film.</h2>
+          <h2 id="how-title" class="serif h2">From photos to a finished film.</h2>
         </div>
 
         <ol class="steps">
           <li class="step">
-            <div class="step__art" aria-hidden="true"><span class="step__photo"></span><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter">
+            <div class="mount" aria-hidden="true"><span class="mount__print"></span><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter">
                 <rect x="10" y="18" width="56" height="44" transform="rotate(-8 38 40)"/>
                 <rect x="48" y="28" width="60" height="48" fill="var(--paper)"/>
                 <path d="M54 70l18-20 12 12 8-8 12 16"/>
               </svg></div>
-            <p class="label"><span class="sq">1</span> Step one</p>
-            <h3 class="h3">Pick photos</h3>
-            <p>Choose a handful of old photos: a wedding, a first job, a summer by the sea.</p>
+            <p class="label">Step One</p>
+            <h3 class="h3">Choose your photos</h3>
+            <p>A wedding, a first home, a summer by the sea. Pick a handful you love.</p>
           </li>
           <li class="step">
-            <div class="step__art" aria-hidden="true"><span class="step__photo"></span><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter">
+            <div class="mount" aria-hidden="true"><span class="mount__print"></span><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter">
                 <path d="M14 14h66v36H40l-14 12V50H14z"/>
                 <path d="M86 34v22M96 26v38M106 38v14"/>
                 <path d="M28 28h38M28 38h24"/>
               </svg></div>
-            <p class="label"><span class="sq">2</span> Step two</p>
-            <h3 class="h3">Talk to Frank</h3>
+            <p class="label">Step Two</p>
+            <h3 class="h3">Talk with Frank</h3>
             <p>Frank asks about each picture. Just speak and tell the story your way.</p>
           </li>
           <li class="step">
-            <div class="step__art" aria-hidden="true"><span class="step__photo"></span><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter">
+            <div class="mount" aria-hidden="true"><span class="mount__print"></span><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter">
                 <rect x="20" y="16" width="64" height="56"/>
                 <path d="M26 64l18-20 12 12 8-8 14 16"/>
                 <path d="M100 10v18M91 19h18M104 58v14M97 65h14"/>
               </svg></div>
-            <p class="label"><span class="sq">3</span> Step three</p>
-            <h3 class="h3">Photos come alive</h3>
-            <p>MyWay weaves the photos and the voice into a short, finished film.</p>
+            <p class="label">Step Three</p>
+            <h3 class="h3">Watch them come alive</h3>
+            <p>MyWay weaves your voice and photographs into a short, finished film.</p>
           </li>
           <li class="step">
-            <div class="step__art" aria-hidden="true"><span class="step__photo"></span><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter">
+            <div class="mount" aria-hidden="true"><span class="mount__print"></span><svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter">
                 <rect x="10" y="12" width="100" height="58"/>
                 <path d="M52 30l20 11-20 11z" fill="currentColor"/>
                 <path d="M40 84h40M60 70v14"/>
               </svg></div>
-            <p class="label"><span class="sq">4</span> Step four</p>
-            <h3 class="h3">Watch the story</h3>
-            <p>Share it with family, near or far, and watch it together.</p>
+            <p class="label">Step Four</p>
+            <h3 class="h3">Share it with family</h3>
+            <p>Send it to children and grandchildren, near or far, and watch it together.</p>
           </li>
         </ol>
 
         <div class="frank">
-          <div class="frank__intro">
-            <p class="label">Meet Frank</p>
-            <h3 class="h2">Your AI creative companion.</h3>
-            <p class="lead">Warm, voice-first and easy for everyone. No screens to learn, nothing to type.</p>
+          <div class="frank__intro band on-ink">
+            <p class="label" style="opacity:.75">Meet Frank</p>
+            <h3 class="serif h2">Your creative companion.</h3>
+            <p class="lead">Warm, patient and voice-first. No screens to learn, nothing to type. Just a good conversation.</p>
           </div>
           <div class="frank__chat" aria-label="Example conversation">
-            <p class="bubble bubble--frank"><small>Frank</small>Who's standing next to you in this one?</p>
+            <p class="bubble bubble--frank"><small>Frank <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></small>Who's standing next to you in this one?</p>
             <p class="bubble bubble--you"><small>Miriam, 84</small>That's my brother Avi. We'd just opened the shop on Herzl Street.</p>
-            <p class="bubble bubble--frank"><small>Frank</small>What did the shop sell?</p>
+            <p class="bubble bubble--frank"><small>Frank <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></small>What did the shop sell?</p>
           </div>
         </div>
 
@@ -127,17 +124,17 @@
     </section>
 
     <!-- 4 · FILMS -->
-    <section id="films" aria-labelledby="films-title" style="padding-top: 0">
+    <section id="films" aria-labelledby="films-title" style="padding-top:0">
       <div class="wrap">
-        <div class="section-head">
-          <p class="label">Films</p>
-          <h2 id="films-title" class="h2">Films made with MyWay.</h2>
+        <div class="head">
+          <p class="label">The collection</p>
+          <h2 id="films-title" class="serif h2">Films made with MyWay.</h2>
         </div>
         <div class="films">
           <article class="film">
             <div class="film__still">
               <img src="media/film-1.jpg?v=2" alt="A woman with silver hair telling a story at her kitchen table" width="960" height="540" loading="lazy">
-              <span class="frame__tag">01 · 4:12</span>
+              <span class="film__tag">01 · 4:12</span>
               <span class="play" aria-hidden="true"></span>
             </div>
             <h3 class="h3">The Orchard Years</h3>
@@ -146,7 +143,7 @@
           <article class="film">
             <div class="film__still">
               <img src="media/film-2.jpg?v=2" alt="A smiling man holding up an old family photograph on his sofa" width="960" height="540" loading="lazy">
-              <span class="frame__tag">02 · 3:48</span>
+              <span class="film__tag">02 · 3:48</span>
               <span class="play" aria-hidden="true"></span>
             </div>
             <h3 class="h3">Letters from Jaffa</h3>
@@ -155,7 +152,7 @@
           <article class="film">
             <div class="film__still">
               <img src="media/film-3.jpg?v=2" alt="A couple laughing together on their sofa" width="960" height="540" loading="lazy">
-              <span class="frame__tag">03 · 5:02</span>
+              <span class="film__tag">03 · 5:02</span>
               <span class="play" aria-hidden="true"></span>
             </div>
             <h3 class="h3">Sunday Dances</h3>
@@ -166,38 +163,29 @@
     </section>
 
     <!-- 5 · COMMUNITIES -->
-    <section id="communities" class="band" aria-labelledby="comm-title">
+    <section id="communities" class="band on-ink" aria-labelledby="comm-title">
       <div class="wrap">
-        <div class="section-head">
-          <p class="label">For senior living communities</p>
-          <h2 id="comm-title" class="h2">Bring MyWay to your community.</h2>
+        <div class="head">
+          <p class="label" style="opacity:.75">For senior living communities</p>
+          <h2 id="comm-title" class="serif h2">Bring MyWay to your community.</h2>
         </div>
 
         <div class="audiences">
-          <div class="audience">
-            <p class="label"><span class="sq">A</span> Residents</p>
-            <h3 class="h3">A meaningful creative experience.</h3>
-          </div>
-          <div class="audience">
-            <p class="label"><span class="sq">B</span> Staff</p>
-            <h3 class="h3">A ready-to-run activity, supported from day one.</h3>
-          </div>
-          <div class="audience">
-            <p class="label"><span class="sq">C</span> Families</p>
-            <h3 class="h3">Films that reach them, wherever they are.</h3>
-          </div>
+          <div class="audience"><p class="label">Residents</p><h3 class="h3">A meaningful creative experience.</h3></div>
+          <div class="audience"><p class="label">Staff</p><h3 class="h3">A ready-to-run activity, supported from day one.</h3></div>
+          <div class="audience"><p class="label">Families</p><h3 class="h3">Films that reach them, wherever they are.</h3></div>
         </div>
 
-        <div class="included" id="demo">
+        <div class="offer" id="demo">
           <div>
-            <p class="label" style="margin-bottom: 16px">What's included</p>
-            <ul>
-              <li><span class="sq">✓</span> Studio installation</li>
-              <li><span class="sq">✓</span> Training and support</li>
-              <li><span class="sq">✓</span> Annual film plan</li>
+            <p class="label">What's included</p>
+            <ul class="included">
+              <li><span class="tick" aria-hidden="true">✓</span> Studio installation</li>
+              <li><span class="tick" aria-hidden="true">✓</span> Training and support</li>
+              <li><span class="tick" aria-hidden="true">✓</span> Annual film plan</li>
             </ul>
           </div>
-          <a class="btn btn--inverse" href="mailto:[CONTACT EMAIL]">Book a demo</a>
+          <a class="btn btn--solid" href="mailto:[CONTACT EMAIL]">Book a demo</a>
         </div>
       </div>
     </section>
@@ -206,7 +194,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <a class="wordmark" href="#top">MyWay</a>
+      <a class="brand" href="#top"><span class="seal" aria-hidden="true">M</span><b>MyWay</b></a>
       <p>Backed by the Israel Innovation Authority</p>
     </div>
   </footer>

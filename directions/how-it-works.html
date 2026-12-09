@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyWay — How it works: three options</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../styles.css?v=4">
+  <style>
+    body { padding-top: 0; }
+    .option-bar { background: var(--paper); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 18px 0; }
+    .option-bar .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+    .option-bar b { font: 600 24px/1.2 var(--serif); }
+    .option-bar span { font-size: 16px; color: var(--soft); }
+    .intro-top { padding: 56px 0 40px; }
+    .intro-top h1 { font: 600 clamp(36px, 4vw, 52px)/1.1 var(--serif); margin-bottom: 10px; }
+
+    /* ===== Option 1 — Album page ===== */
+    .o1 .prints { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(24px, 3vw, 44px); }
+    .o1 .print { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .o1 .print:nth-child(even) { margin-top: 48px; }
+    .o1 .photo {
+      --c: 22px;
+      position: relative;
+      width: 100%;
+      padding: 10px 10px 34px;
+      background: var(--paper);
+      border: 1px solid rgba(15, 26, 48, 0.35);
+      box-shadow: 0 14px 28px -18px rgba(15, 26, 48, 0.55);
+      transform: rotate(-2deg);
+    }
+    .o1 .print:nth-child(2) .photo { transform: rotate(1.5deg); }
+    .o1 .print:nth-child(3) .photo { transform: rotate(-1deg); }
+    .o1 .print:nth-child(4) .photo { transform: rotate(2.2deg); }
+    .o1 .photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+    .o1 .photo::before {
+      content: ""; position: absolute; inset: -4px; pointer-events: none;
+      background:
+        linear-gradient(135deg, var(--ink) 50%, transparent 50%) top left / var(--c) var(--c) no-repeat,
+        linear-gradient(225deg, var(--ink) 50%, transparent 50%) top right / var(--c) var(--c) no-repeat,
+        linear-gradient(45deg, var(--ink) 50%, transparent 50%) bottom left / var(--c) var(--c) no-repeat,
+        linear-gradient(315deg, var(--ink) 50%, transparent 50%) bottom right / var(--c) var(--c) no-repeat;
+    }
+    .o1 .photo figcaption { position: absolute; left: 0; right: 0; bottom: 7px; font: italic 600 18px/1 var(--serif); }
+    .o1 .print h3 { margin-top: 26px; }
+    .o1 .print p { margin-top: 8px; font-size: 17px; color: var(--soft); max-width: 17em; }
+
+    /* ===== Option 2 — Chapters ===== */
+    .o2 .chapters { border-top: 1px solid var(--ink); }
+    .o2 .chapter {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: clamp(32px, 6vw, 96px);
+      align-items: center;
+      padding: clamp(40px, 5vw, 64px) 0;
+      border-bottom: 1px solid var(--ink);
+    }
+    .o2 .chapter:nth-child(even) .chapter__img { order: 2; }
+    .o2 .chapter__img { border: 1px solid var(--ink); padding: 8px; }
+    .o2 .chapter__img img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+    .o2 .chapter__text { display: flex; flex-direction: column; gap: 14px; }
+    .o2 .numeral { font: italic 500 clamp(64px, 7vw, 96px)/0.9 var(--serif); }
+    .o2 .chapter__text .h3 { font-size: clamp(32px, 3.2vw, 44px); }
+    .o2 .chapter__text p:not(.label):not(.numeral) { color: var(--soft); max-width: 24em; }
+
+    /* ===== Option 3 — Medallions ===== */
+    .o3 .medals { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .o3 .medal { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 0 clamp(16px, 2vw, 28px); }
+    .o3 .medal + .medal { border-left: 1px solid var(--line-light); }
+    .o3 .ring {
+      width: min(200px, 100%);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      padding: 8px;
+      border: 1px solid var(--paper);
+      box-shadow: 0 0 0 5px var(--ink), 0 0 0 6px rgba(228, 225, 218, 0.5);
+      margin: 6px 0 18px;
+    }
+    .o3 .ring img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+    .o3 .roman { font: italic 500 30px/1 var(--serif); opacity: 0.85; }
+    .o3 .medal p { font-size: 17px; opacity: 0.85; max-width: 16em; }
+
+    @media (max-width: 980px) {
+      .o1 .prints, .o3 .medals { grid-template-columns: repeat(2, 1fr); row-gap: 56px; }
+      .o1 .print:nth-child(even) { margin-top: 0; }
+      .o3 .medal:nth-child(3) { border-left: 0; }
+    }
+    @media (max-width: 640px) {
+      .o1 .prints, .o3 .medals { grid-template-columns: 1fr; }
+      .o1 .photo { width: 80%; }
+      .o3 .medal + .medal { border-left: 0; border-top: 1px solid var(--line-light); padding-top: 48px; }
+      .o2 .chapter { grid-template-columns: 1fr; }
+      .o2 .chapter:nth-child(even) .chapter__img { order: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap intro-top">
+    <h1>“How it works”: three options</h1>
+    <p>All three swap the line icons for real photography and classic type, to match Direction B. The step photos are placeholders taken from your film stills.</p>
+  </div>
+
+  <!-- ============ OPTION 1 ============ -->
+  <div class="option-bar"><div class="wrap"><b>Option 1 · The album page</b><span>Each step is a print mounted on an album page, with a hand-written-style caption.</span></div></div>
+  <section class="o1">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">How it works</p>
+        <h2 class="serif h2">From photos to a finished film.</h2>
+      </div>
+      <ol class="prints">
+        <li class="print">
+          <figure class="photo"><img src="../media/film-2.jpg?v=2" alt="A man holding up an old family photograph"><figcaption>No. 1</figcaption></figure>
+          <h3 class="h3">Choose your photos</h3>
+          <p>A wedding, a first home, a summer by the sea. Pick a handful you love.</p>
+        </li>
+        <li class="print">
+          <figure class="photo"><img src="../media/film-1.jpg?v=2" alt="A woman telling a story at her kitchen table"><figcaption>No. 2</figcaption></figure>
+          <h3 class="h3">Talk with Frank</h3>
+          <p>Frank asks about each picture. Just speak and tell the story your way.</p>
+        </li>
+        <li class="print">
+          <figure class="photo"><img src="../media/step-3.jpg" alt="An old photograph on a laptop screen in the MyWay app"><figcaption>No. 3</figcaption></figure>
+          <h3 class="h3">Watch them come alive</h3>
+          <p>MyWay weaves your voice and photographs into a short, finished film.</p>
+        </li>
+        <li class="print">
+          <figure class="photo"><img src="../media/film-3.jpg?v=2" alt="A couple laughing together on their sofa"><figcaption>No. 4</figcaption></figure>
+          <h3 class="h3">Share it with family</h3>
+          <p>Send it to children and grandchildren, near or far, and watch it together.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ OPTION 2 ============ -->
+  <div class="option-bar"><div class="wrap"><b>Option 2 · Chapters</b><span>Each step is a chapter: a large numeral, a framed photo, alternating sides. Best fit for scrolltelling later.</span></div></div>
+  <section class="o2">
+    <div class="wrap">
+      <div class="head">
+        <p class="label">How it works</p>
+        <h2 class="serif h2">From photos to a finished film.</h2>
+      </div>
+      <ol class="chapters">
+        <li class="chapter">
+          <div class="chapter__img"><img src="../media/film-2.jpg?v=2" alt="A man holding up an old family photograph"></div>
+          <div class="chapter__text"><p class="numeral">I.</p><p class="label">Chapter one</p><h3 class="h3">Choose your photos</h3><p>A wedding, a first home, a summer by the sea. Pick a handful of the pictures you love most.</p></div>
+        </li>
+        <li class="chapter">
+          <div class="chapter__img"><img src="../media/film-1.jpg?v=2" alt="A woman telling a story at her kitchen table"></div>
+          <div class="chapter__text"><p class="numeral">II.</p><p class="label">Chapter two</p><h3 class="h3">Talk with Frank</h3><p>Frank asks about each picture, the way a good friend would. Just speak and tell the story your way.</p></div>
+        </li>
+        <li class="chapter">
+          <div class="chapter__img"><img src="../media/step-3.jpg" alt="An old photograph on a laptop screen in the MyWay app"></div>
+          <div class="chapter__text"><p class="numeral">III.</p><p class="label">Chapter three</p><h3 class="h3">Watch them come alive</h3><p>MyWay weaves your voice and photographs into a short, finished film. No editing required.</p></div>
+        </li>
+        <li class="chapter">
+          <div class="chapter__img"><img src="../media/film-3.jpg?v=2" alt="A couple laughing together on their sofa"></div>
+          <div class="chapter__text"><p class="numeral">IV.</p><p class="label">Chapter four</p><h3 class="h3">Share it with family</h3><p>Send it to children and grandchildren, near or far, and watch it together.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ OPTION 3 ============ -->
+  <div class="option-bar"><div class="wrap"><b>Option 3 · Medallions</b><span>A dark, formal band: each step a round portrait in a fine double ring, with Roman numerals.</span></div></div>
+  <section class="o3 band">
+    <div class="wrap">
+      <div class="head">
+        <p class="label" style="opacity:.75">How it works</p>
+        <h2 class="serif h2">From photos to a finished film.</h2>
+      </div>
+      <ol class="medals">
+        <li class="medal"><div class="ring"><img src="../media/film-2.jpg?v=2" alt="A man holding up an old family photograph"></div><span class="roman">i.</span><h3 class="h3">Choose your photos</h3><p>A wedding, a first home, a summer by the sea.</p></li>
+        <li class="medal"><div class="ring"><img src="../media/film-1.jpg?v=2" alt="A woman telling a story at her kitchen table"></div><span class="roman">ii.</span><h3 class="h3">Talk with Frank</h3><p>He asks about each picture. You simply tell the story.</p></li>
+        <li class="medal"><div class="ring"><img src="../media/step-3.jpg" alt="An old photograph on a laptop screen in the MyWay app"></div><span class="roman">iii.</span><h3 class="h3">Watch them come alive</h3><p>Your voice and photographs, woven into a film.</p></li>
+        <li class="medal"><div class="ring"><img src="../media/film-3.jpg?v=2" alt="A couple laughing together on their sofa"></div><span class="roman">iv.</span><h3 class="h3">Share it with family</h3><p>Near or far, everyone can watch it together.</p></li>
+      </ol>
+    </div>
+  </section>
+
+</body>
+</html>

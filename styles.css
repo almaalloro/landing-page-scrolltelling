@@ -162,7 +162,7 @@ section { padding: clamp(80px, 10vw, 136px) 0; }
 .process { display: flex; flex-direction: column; gap: clamp(64px, 8vw, 112px); }
 .proc { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: center; }
 .proc__img { grid-column: 1 / span 8; grid-row: 1; border: 1px solid var(--ink); padding: 8px; }
-.proc__img img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+.proc__img img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }  /* full colour: present day in warm light, the old photo inside stays black and white */
 .proc__card {
   grid-column: 8 / span 5;
   grid-row: 1;

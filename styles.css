@@ -396,3 +396,10 @@ section { padding: clamp(80px, 10vw, 136px) 0; }
 .play::before { border-left-color: var(--rose); }                         /* Films: the play triangle */
 .tick { border-color: var(--rose); color: var(--rose); }                  /* Communities: the ticks */
 .site-footer { border-top-color: var(--rose); }                           /* footer: the top hairline */
+
+/* tea rose, level 2: a little more, still details only — small labels and numerals on navy, and the fine lines */
+.on-ink:not(.hero) .label { color: var(--rose); }                                    /* small caps labels on every navy area */
+.proc__num { color: var(--rose); }                                        /* step numerals I.–IV. */
+.statement .rule-orn::before, .statement .rule-orn::after { background: var(--rose); opacity: 1; }  /* Why MyWay divider lines */
+.film-line::before { background: var(--rose); }                           /* How it works: the playback line itself */
+.bubble--frank small { color: var(--rose); opacity: 1; }                  /* "Frank" name tag in the chat */

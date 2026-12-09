@@ -300,3 +300,34 @@ section { padding: clamp(80px, 10vw, 136px) 0; }
   .btn { width: 100%; }
   .site-header .btn { width: auto; }
 }
+
+/* ---------- scrollytelling, level 1: barely-there reveals (see scroll.js) ---------- */
+:root {
+  --reveal-distance: 14px;
+  --reveal-duration: 0.9s;
+  --reveal-ease: cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+.reveal-ready [data-reveal] {
+  transition:
+    opacity var(--reveal-duration) var(--reveal-ease) var(--rd, 0s),
+    transform var(--reveal-duration) var(--reveal-ease) var(--rd, 0s);
+}
+.reveal-ready [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translate3d(var(--rx, 0px), var(--ry, var(--reveal-distance)), 0);
+}
+/* small dividers draw outward from the diamond */
+.reveal-ready .rule-orn[data-reveal]::before,
+.reveal-ready .rule-orn[data-reveal]::after {
+  transition: transform 1.1s var(--reveal-ease) calc(var(--rd, 0s) + 0.2s);
+}
+.reveal-ready .rule-orn[data-reveal]:not(.is-in)::before { transform: scaleX(0); transform-origin: right; }
+.reveal-ready .rule-orn[data-reveal]:not(.is-in)::after { transform: scaleX(0); transform-origin: left; }
+.reveal-ready .rule-orn[data-reveal]:not(.is-in) { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready [data-reveal],
+  .reveal-ready [data-reveal]:not(.is-in) { opacity: 1; transform: none; transition: none; }
+  .reveal-ready .rule-orn[data-reveal]::before,
+  .reveal-ready .rule-orn[data-reveal]::after { transform: none; transition: none; }
+}

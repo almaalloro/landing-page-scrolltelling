@@ -28,18 +28,21 @@
 
     <!-- 1 · HERO -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap">
+      <div class="hero__media">
+        <video class="hero__video" src="media/hero.mp4" poster="media/hero-poster.jpg"
+               autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <div class="hero__overlay">
+          <div class="wrap">
+            <h1 id="hero-title" class="display">A lifetime of photos.<br>Now a film.</h1>
+          </div>
+        </div>
+      </div>
+      <div class="hero__intro wrap">
         <p class="label"><span class="sq">AI</span> Creative companion for later life</p>
-        <h1 id="hero-title" class="display">A lifetime of photos.<br>Now a film.</h1>
         <p class="lead">Residents talk to Frank, a warm, voice-first AI companion, and their memories become short films their families can watch anywhere.</p>
         <div class="hero__actions">
           <a class="btn btn--solid" href="#demo">Book a demo</a>
           <a class="btn" href="#how">See how it works</a>
-        </div>
-        <div class="frame frame--video" role="img" aria-label="Video placeholder: The making of MyWay">
-          <span class="frame__tag">Film · 2:40</span>
-          <span class="play" aria-hidden="true"></span>
-          <span>[Video: The making of MyWay]</span>
         </div>
       </div>
     </section>

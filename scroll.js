@@ -13,8 +13,10 @@
     ['.statement .wrap > *', { stagger: 0.12 }],
     ['.head > :not(.title-film):not(.film-line)', { stagger: 0.08 }],
     ['.proc__img', {}],
-    ['.proc:nth-child(odd) .proc__card', { x: 18, delay: 0.15 }],
-    ['.proc:nth-child(even) .proc__card', { x: -18, delay: 0.15 }],
+    // step cards slide in from their own side (distance set in CSS: --card-slide), then their text follows
+    ['.proc:nth-child(odd) .proc__card', { x: 'var(--card-slide)', delay: 0.2 }],
+    ['.proc:nth-child(even) .proc__card', { x: 'calc(var(--card-slide) * -1)', delay: 0.2 }],
+    ['.proc__card > *', { stagger: 0.09, delay: 0.55 }],
     ['.frank', {}],
     ['.nos li', { stagger: 0.1 }],
     ['.film', { stagger: 0.1 }],
@@ -51,7 +53,7 @@
       const i = seen.get(el.parentElement) || 0;
       seen.set(el.parentElement, i + 1);
       el.setAttribute('data-reveal', '');
-      if (opts.x) { el.style.setProperty('--rx', `${opts.x}px`); el.style.setProperty('--ry', '0px'); }
+      if (opts.x) { el.style.setProperty('--rx', typeof opts.x === 'number' ? `${opts.x}px` : opts.x); el.style.setProperty('--ry', '0px'); }
       const d = (opts.delay || 0) + (opts.stagger ? i * opts.stagger : 0);
       if (d) el.style.setProperty('--rd', `${d}s`);
       targets.push(el);

@@ -313,8 +313,8 @@ section { padding: clamp(80px, 10vw, 136px) 0; }
 #how { overflow-x: clip; }
 .reveal-ready .proc__card[data-reveal] {
   transition:
-    opacity 1s var(--reveal-ease) var(--rd, 0s),
-    transform 1.3s cubic-bezier(0.16, 0.8, 0.24, 1) var(--rd, 0s);
+    opacity 0.75s var(--reveal-ease) var(--rd, 0s),
+    transform 0.95s cubic-bezier(0.16, 0.8, 0.24, 1) var(--rd, 0s);
 }
 .reveal-ready .proc__card > [data-reveal]:not(.is-in) { transform: translate3d(0, 8px, 0); }
 .reveal-ready [data-reveal] {

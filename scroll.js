@@ -14,9 +14,9 @@
     ['.head > :not(.title-film):not(.film-line)', { stagger: 0.08 }],
     ['.proc__img', {}],
     // step cards slide in from their own side (distance set in CSS: --card-slide), then their text follows
-    ['.proc:nth-child(odd) .proc__card', { x: 'var(--card-slide)', delay: 0.2 }],
-    ['.proc:nth-child(even) .proc__card', { x: 'calc(var(--card-slide) * -1)', delay: 0.2 }],
-    ['.proc__card > *', { stagger: 0.09, delay: 0.55 }],
+    ['.proc:nth-child(odd) .proc__card', { x: 'var(--card-slide)', delay: 0.1 }],
+    ['.proc:nth-child(even) .proc__card', { x: 'calc(var(--card-slide) * -1)', delay: 0.1 }],
+    ['.proc__card > *', { stagger: 0.07, delay: 0.35 }],
     ['.frank', {}],
     ['.nos li', { stagger: 0.1 }],
     ['.film', { stagger: 0.1 }],

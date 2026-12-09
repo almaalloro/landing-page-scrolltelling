@@ -1,7 +1,9 @@
-# MyWay landing page: spec of the current page (v0)
+# MyWay landing page: reference (old page)
 
-This is a text record of the landing page as it is now. It is the baseline for the scrolltelling redesign.
-Source: `original/index.html` (a self-unpacking bundle; the real markup is in the embedded template).
+> **Reference only.** This records the existing page so we can reuse its content, brand and message.
+> The new page's layout will be designed from scratch, so nothing below about structure or layout is a constraint.
+
+Source: `reference/index.html` (a self-unpacking bundle; readable markup in `reference/unpacked.html`).
 
 ---
 
@@ -123,8 +125,8 @@ FOOTER     logo · "Backed by" + badge
 
 ---
 
-## 6. First observations for the scrolltelling redesign
-These are starting points for discussion, not decisions.
+## 6. What to carry over to the new build
+These are notes for discussion, not decisions. The layout starts from a blank page.
 
 1. **The story is already there but compressed.** The arc goes problem → companion → 4-step process → outcome (films) → offer. Each beat gets one line, which suits scrolltelling: give each beat its own "scene".
 2. **The hero leads with an abstract claim** ("Bridging generations…") rather than with a person or a memory. The problem statement is the more emotional opening.
@@ -133,4 +135,4 @@ These are starting points for discussion, not decisions.
 5. **There's no proof:** no films, quotes or numbers yet. The films section is the payoff of the story and is currently empty.
 6. **The buyer (communities) only appears at the end,** and the page never says who the reader is: the resident, a family member or a care-home manager.
 7. **Only one CTA** (mailto), and there's no CTA in the hero.
-8. **Technical:** rebuild as plain, server-rendered HTML/CSS before adding scroll effects. Respect `prefers-reduced-motion` and make sure the whole story reads without animation.
+8. **Technical:** build as plain, server-rendered HTML/CSS before adding scroll effects. Respect `prefers-reduced-motion` and make sure the whole story reads without animation.

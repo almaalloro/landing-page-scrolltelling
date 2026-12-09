@@ -239,24 +239,55 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
 }
 .step:first-child { border-left: 0; }
 /* step art = an old photo print mounted in an album:
-   thin outer edge, a mat line inset from it, and four photo corners */
+   zigzag (deckled) edge, a straight mat line inside it, four photo corners */
 .step__art {
   --corner: 20px;
-  --mat: 10px;
+  --zz: 14px;   /* width of one zigzag tooth (height is half) */
   position: relative;
   aspect-ratio: 4 / 3;
-  border: 2px solid var(--ink);
-  box-shadow: inset 0 0 0 var(--mat) var(--paper), inset 0 0 0 calc(var(--mat) + 2px) var(--ink);
+  margin: 8px;
   display: grid;
   place-items: center;
-  padding: 16%;
-  margin: 6px;
+  padding: 18%;
   transform: rotate(-1.2deg);
 }
+/* the print: a paper-coloured zigzag shape; drop-shadows trace an even ink outline around it */
+.step__photo {
+  position: absolute;
+  inset: 0;
+  filter:
+    drop-shadow(2px 0 0 var(--ink)) drop-shadow(-2px 0 0 var(--ink))
+    drop-shadow(0 2px 0 var(--ink)) drop-shadow(0 -2px 0 var(--ink));
+}
+.step__photo::before {
+  --h: calc(var(--zz) / 2);
+  --mask:
+    conic-gradient(from 135deg at top, #000 90deg, #0000 0) 0 0 / var(--zz) var(--h) repeat-x,
+    conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) 0 100% / var(--zz) var(--h) repeat-x,
+    conic-gradient(from 45deg at left, #000 90deg, #0000 0) 0 0 / var(--h) var(--zz) repeat-y,
+    conic-gradient(from 225deg at right, #000 90deg, #0000 0) 100% 0 / var(--h) var(--zz) repeat-y,
+    linear-gradient(#000 0 0) 50% 50% / calc(100% - var(--zz)) calc(100% - var(--zz)) no-repeat;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  -webkit-mask: var(--mask);
+  mask: var(--mask);
+}
+/* straight mat line just inside the zigzag edge */
+.step__art::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--zz) + 4px);
+  border: 2px solid var(--ink);
+}
+.step__art svg { position: relative; width: 100%; height: 100%; }
+/* album photo corners */
 .step__art::before {
   content: "";
   position: absolute;
-  inset: -2px;
+  z-index: 1;
+  inset: 0;
   pointer-events: none;
   background:
     linear-gradient(135deg, var(--ink) 50%, transparent 50%) top left / var(--corner) var(--corner) no-repeat,
@@ -265,7 +296,6 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
     linear-gradient(315deg, var(--ink) 50%, transparent 50%) bottom right / var(--corner) var(--corner) no-repeat;
 }
 .step:nth-child(even) .step__art { transform: rotate(1deg); }
-.step__art svg { width: 100%; height: 100%; }
 .step p { font-size: 16px; line-height: 1.5; }
 
 .frank {
@@ -293,9 +323,9 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
   max-width: 85%;
   padding: 14px 18px;
   border: 3px solid var(--ink);
-  font-weight: 700;
-  font-size: 17px;
-  line-height: 1.4;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.45;
 }
 .bubble--frank { background: var(--ink); color: var(--paper); align-self: flex-start; }
 .bubble--you { align-self: flex-end; }
@@ -387,7 +417,8 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
   .steps { grid-template-columns: 1fr; }
   .step { border-left: 0; }
   .step + .step { border-top: var(--rule) solid var(--ink); }
-  .step__art { aspect-ratio: 16 / 9; padding: 6% 22%; }
+  .step__art { aspect-ratio: 16 / 9; }
+  .step__art { padding: 8% 26%; }
   .frank__intro, .frank__chat { padding: 28px 24px; }
   .nos { grid-template-columns: 1fr; }
   .nos li + li { border-left: 0; border-top: var(--rule) solid var(--ink); }

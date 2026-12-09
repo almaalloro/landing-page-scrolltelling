@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyWay — Direction A: Editorial Classic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Libre+Franklin:wght@500;600&display=swap">
+  <style>
+    /* Direction A — Editorial Classic
+       Think a long-form magazine feature: serif type, hairline rules, centred headings,
+       small-caps labels, photos with a thin mat. Calm, literate, trustworthy. */
+    :root { --ink:#0F1A30; --paper:#E4E1DA; --soft:#3A4256; --wrap:1120px; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:400 20px/1.65 "Source Serif 4", Georgia, serif; }
+    h1,h2,h3,p { margin:0; }
+    a { color:inherit; }
+    .wrap { max-width:var(--wrap); margin:0 auto; padding:0 clamp(22px,4vw,40px); }
+    .label { font:600 13px/1 "Libre Franklin", sans-serif; letter-spacing:.22em; text-transform:uppercase; }
+    .display { font-family:"Playfair Display", Georgia, serif; font-weight:500; letter-spacing:-.01em; }
+    .rule { border:0; border-top:1px solid var(--ink); margin:0; }
+    .rule--double { border-top:3px double var(--ink); }
+
+    .btn { white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; min-height:56px; padding:0 30px;
+           border:1px solid var(--ink); font:600 15px/1 "Libre Franklin", sans-serif; letter-spacing:.14em;
+           text-transform:uppercase; text-decoration:none; background:transparent; color:var(--ink); }
+    .btn--solid { background:var(--ink); color:var(--paper); }
+    .btn--light { border-color:var(--paper); color:var(--paper); }
+
+    /* masthead: fixed, centred logo with the nav split either side */
+    :root { --hh:84px; }
+    body { padding-top:var(--hh); }
+    .masthead { position:fixed; inset:0 0 auto; z-index:10; background:var(--paper); border-bottom:3px double var(--ink); }
+    .masthead .bar { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:24px; height:calc(var(--hh) - 3px); }
+    .nav { display:flex; align-items:center; gap:clamp(18px,3vw,36px); }
+    .nav--r { justify-content:flex-end; }
+    .nav a { text-decoration:none; }
+    .logo { font:500 38px/1 "Playfair Display", serif; letter-spacing:.01em; text-decoration:none; }
+    .logo i { font-style:italic; }
+
+    /* hero */
+    .hero { position:relative; min-height:calc(100svh - var(--hh)); display:flex; align-items:center; text-align:center;
+            color:var(--paper); background:var(--ink); padding:clamp(56px,8vw,96px) 0; }
+    .hero video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .hero::before { content:""; position:absolute; z-index:1; inset:0; background:radial-gradient(ellipse at center, rgba(15,26,48,.55) 0%, rgba(15,26,48,.82) 100%); }
+    .hero .wrap { position:relative; z-index:3; width:100%; }
+    .hero h1 { font-size:clamp(44px,6.4vw,88px); line-height:1.04; margin:22px auto 24px; }
+    .hero h1 em { font-style:italic; font-weight:400; }
+    .hero .lead { max-width:34em; margin:0 auto; font-size:clamp(20px,1.8vw,23px); opacity:.9; }
+    .hero .actions { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:36px; }
+    .hero .btn--solid { background:var(--paper); color:var(--ink); border-color:var(--paper); }
+    .mat { background:#F4F2EC; padding:14px; box-shadow:0 1px 0 rgba(15,26,48,.15), 0 18px 40px -24px rgba(15,26,48,.45); }
+    .mat video, .mat img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
+
+    /* quote */
+    .quote { background:var(--ink); color:var(--paper); text-align:center; padding:clamp(72px,9vw,120px) 0; }
+    .quote p { font:italic 400 clamp(28px,3.6vw,44px)/1.3 "Playfair Display", serif; max-width:24em; margin:0 auto; }
+    .quote .label { display:block; margin-top:28px; opacity:.7; }
+
+    /* steps */
+    [id] { scroll-margin-top:var(--hh); }
+    section { padding:clamp(72px,9vw,120px) 0; }
+    .head { text-align:center; margin-bottom:56px; }
+    .head h2 { font-size:clamp(36px,4.4vw,56px); line-height:1.1; margin-top:16px; }
+    .steps { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); }
+    .step { padding:36px 26px 40px; text-align:center; }
+    .step + .step { border-left:1px solid var(--ink); }
+    .step .num { font:italic 400 56px/1 "Playfair Display", serif; }
+    .step h3 { font:600 24px/1.2 "Playfair Display", serif; margin:18px 0 10px; }
+    .step p { font-size:18px; color:var(--soft); }
+
+    /* films */
+    .films { display:grid; grid-template-columns:repeat(3,1fr); gap:36px; }
+    .film .mat { padding:10px; }
+    .film img { filter:grayscale(1) contrast(1.05); }
+    .film h3 { font:500 24px/1.2 "Playfair Display", serif; margin-top:18px; }
+    .film p { font-style:italic; font-size:17px; color:var(--soft); margin-top:4px; }
+
+    /* cta */
+    .cta { border-top:3px double var(--ink); text-align:center; }
+    .cta h2 { font-size:clamp(34px,4vw,52px); line-height:1.1; margin:16px auto 20px; max-width:18ch; }
+    .cta p { max-width:34em; margin:0 auto 36px; color:var(--soft); }
+
+    footer { background:var(--ink); color:var(--paper); padding:40px 0; text-align:center; font-size:16px; }
+    footer .logo { font-size:30px; padding:0 0 8px; }
+
+    @media (max-width:860px) {
+      .steps { grid-template-columns:1fr 1fr; }
+      .step:nth-child(3) { border-left:0; }
+      .step:nth-child(n+3) { border-top:1px solid var(--ink); }
+      .films { grid-template-columns:1fr; max-width:520px; margin:0 auto; }
+    }
+    @media (max-width:560px) {
+      body { font-size:19px; }
+      :root { --hh:68px; }
+      .masthead .bar { grid-template-columns:auto 1fr; }
+      .nav--l { display:none; }
+      .nav--r a:not(:last-child) { display:none; }
+      .logo { font-size:30px; }
+      .steps { grid-template-columns:1fr; }
+      .step + .step { border-left:0; border-top:1px solid var(--ink); }
+      .btn { width:100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="wrap bar">
+      <nav class="nav nav--l label" aria-label="Main"><a href="#how">How it works</a><a href="#films">Films</a></nav>
+      <a class="logo" href="#">My<i>Way</i></a>
+      <nav class="nav nav--r label" aria-label="Secondary"><a href="#cta">For communities</a><a href="#cta" class="btn btn--solid" style="min-height:44px;padding:0 18px">Book a demo</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <video src="../media/hero.mp4" poster="../media/hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <div class="wrap">
+        <p class="label">A creative companion for later life</p>
+        <h1 class="display">A lifetime of photos.<br><em>Now a film.</em></h1>
+        <p class="lead">You talk, Frank listens, and the photographs you've kept for decades become a short film your family will treasure.</p>
+        <div class="actions">
+          <a class="btn btn--solid" href="#cta">Book a demo</a>
+          <a class="btn btn--light" href="#how">See how it works</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="quote">
+      <div class="wrap">
+        <p>“After retirement, many people lose their role, their audience and their voice. A lifetime of memories goes untold.”</p>
+        <span class="label">Why we built MyWay</span>
+      </div>
+    </div>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="head"><p class="label">How it works</p><h2 class="display">From photos to a finished film.</h2></div>
+        <div class="steps">
+          <div class="step"><div class="num">i.</div><h3>Choose your photos</h3><p>A wedding, a first home, a summer by the sea.</p></div>
+          <div class="step"><div class="num">ii.</div><h3>Talk with Frank</h3><p>He asks about each picture. You simply tell the story.</p></div>
+          <div class="step"><div class="num">iii.</div><h3>Watch them come alive</h3><p>Your voice and photographs, woven into a film.</p></div>
+          <div class="step"><div class="num">iv.</div><h3>Share it with family</h3><p>Near or far, everyone can watch it together.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="films" style="padding-top:0">
+      <div class="wrap">
+        <div class="head"><p class="label">The collection</p><h2 class="display">Films made with MyWay.</h2></div>
+        <div class="films">
+          <article class="film"><div class="mat"><img src="../media/film-1.jpg?v=2" alt="A woman with silver hair telling a story at her kitchen table" loading="lazy"></div><h3>The Orchard Years</h3><p>Tova Friedman, 69</p></article>
+          <article class="film"><div class="mat"><img src="../media/film-2.jpg?v=2" alt="A smiling man holding up an old family photograph" loading="lazy"></div><h3>Letters from Jaffa</h3><p>Shlomo Peretz, 76</p></article>
+          <article class="film"><div class="mat"><img src="../media/film-3.jpg?v=2" alt="A couple laughing together on their sofa" loading="lazy"></div><h3>Sunday Dances</h3><p>Dalia &amp; Moshe Avraham, 71 &amp; 74</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta" class="cta">
+      <div class="wrap">
+        <p class="label">For senior living communities</p>
+        <h2 class="display">Bring MyWay to your community.</h2>
+        <p>A studio installation, training for your team and an annual film plan: a meaningful programme for residents, supported from day one.</p>
+        <a class="btn btn--solid" href="#">Book a demo</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span class="logo">My<i>Way</i></span><p>Backed by the Israel Innovation Authority</p></div></footer>
+</body>
+</html>

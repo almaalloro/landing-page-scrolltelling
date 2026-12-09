@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyWay — Direction B: Heritage Keepsake</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+  <style>
+    /* Direction B — Heritage Keepsake
+       Think a cloth-bound family album or a fine stationer: old-style serif, a monogram seal,
+       double-rule frames, small ornaments, photos mounted with deckled edges and corners.
+       Nostalgic and warm, made for keeping. */
+    :root { --ink:#0F1A30; --paper:#E4E1DA; --soft:#3A4256; --wrap:1120px; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:400 21px/1.6 "EB Garamond", Georgia, serif; }
+    h1,h2,h3,p { margin:0; }
+    a { color:inherit; }
+    .wrap { max-width:var(--wrap); margin:0 auto; padding:0 clamp(22px,4vw,40px); }
+    .display { font-family:"Cormorant Garamond", Georgia, serif; font-weight:600; letter-spacing:.005em; }
+    .sc { font-variant:small-caps; letter-spacing:.12em; font-size:19px; text-transform:lowercase; }
+    .orn { display:flex; align-items:center; justify-content:center; gap:16px; color:var(--ink); font-size:22px; }
+    .orn::before, .orn::after { content:""; height:1px; width:64px; background:currentColor; }
+
+    .btn { white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; min-height:58px; padding:0 34px;
+           font:500 19px/1 "EB Garamond", serif; letter-spacing:.12em; text-transform:uppercase; text-decoration:none;
+           border:1px solid var(--ink); outline:1px solid var(--ink); outline-offset:3px; color:var(--ink); background:transparent; }
+    .btn--solid { background:var(--ink); color:var(--paper); }
+
+    /* header */
+    :root { --hh:84px; }
+    body { padding-top:var(--hh); }
+    [id] { scroll-margin-top:var(--hh); }
+    header { position:fixed; inset:0 0 auto; z-index:10; background:var(--paper); border-bottom:3px double var(--ink); }
+    header .wrap { display:flex; align-items:center; justify-content:space-between; gap:20px; height:calc(var(--hh) - 3px); }
+    .brand { display:flex; align-items:center; gap:14px; text-decoration:none; }
+    .seal { width:52px; height:52px; border-radius:50%; border:1.5px solid var(--ink); display:grid; place-items:center;
+            box-shadow:inset 0 0 0 4px var(--paper), inset 0 0 0 5px var(--ink); font:italic 600 22px/1 "Cormorant Garamond", serif; }
+    .brand b { font:600 30px/1 "Cormorant Garamond", serif; }
+    nav { display:flex; gap:30px; align-items:center; }
+    nav a { text-decoration:none; }
+
+    /* hero: framed like a plate in a book */
+    .plate { border:1px solid var(--ink); padding:12px; }
+    .plate-inner { border:3px double var(--ink); padding:clamp(28px,5vw,64px); text-align:center; }
+    /* hero: full-width video, with the album-plate frame drawn over it in off-white */
+    .hero { position:relative; min-height:calc(100svh - var(--hh)); display:flex; align-items:center; text-align:center;
+            color:var(--paper); background:var(--ink); padding:clamp(72px,9vw,112px) 0; }
+    .hero video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:sepia(.2); }
+    .hero::before { content:""; position:absolute; z-index:1; inset:0; background:radial-gradient(ellipse at center, rgba(15,26,48,.5) 0%, rgba(15,26,48,.85) 100%); }
+    .hero::after { content:""; position:absolute; z-index:2; inset:clamp(14px,2.4vw,32px); border:3px double rgba(228,225,218,.85); pointer-events:none; }
+    .hero .wrap { position:relative; z-index:3; width:100%; }
+    .hero .orn { color:var(--paper); }
+    .hero h1 { font-size:clamp(46px,6.6vw,92px); line-height:1.02; margin:22px auto 22px; }
+    .hero h1 em { font-weight:500; }
+    .hero .lead { max-width:32em; margin:0 auto; opacity:.92; font-size:clamp(20px,1.8vw,23px); }
+    .hero .actions { display:flex; gap:18px; justify-content:center; flex-wrap:wrap; margin-top:40px; }
+    .hero .btn { color:var(--paper); border-color:var(--paper); outline-color:var(--paper); }
+    .hero .btn--solid { background:var(--paper); color:var(--ink); }
+
+    /* letter */
+    .letter { background:var(--ink); color:var(--paper); padding:clamp(72px,9vw,120px) 0; text-align:center; }
+    .letter p { font:italic 500 clamp(28px,3.4vw,42px)/1.35 "Cormorant Garamond", serif; max-width:24em; margin:26px auto; }
+    .letter .orn { color:var(--paper); }
+
+    section { padding:clamp(72px,9vw,120px) 0; }
+    .head { text-align:center; margin-bottom:60px; }
+    .head h2 { font-size:clamp(38px,4.6vw,60px); line-height:1.08; margin-top:14px; }
+
+    /* steps as mounted photographs */
+    .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:34px; }
+    .step { text-align:center; }
+    .mount { --zz:12px; position:relative; aspect-ratio:1; margin:0 auto 22px; width:84%; transform:rotate(-1.5deg); display:grid; place-items:center; }
+    .step:nth-child(even) .mount { transform:rotate(1.2deg); }
+    .mount::before { content:""; position:absolute; inset:0; background:var(--ink);
+      --h:calc(var(--zz)/2);
+      --m: conic-gradient(from 135deg at top,#000 90deg,#0000 0) 0 0/var(--zz) var(--h) repeat-x,
+           conic-gradient(from -45deg at bottom,#000 90deg,#0000 0) 0 100%/var(--zz) var(--h) repeat-x,
+           conic-gradient(from 45deg at left,#000 90deg,#0000 0) 0 0/var(--h) var(--zz) repeat-y,
+           conic-gradient(from 225deg at right,#000 90deg,#0000 0) 100% 0/var(--h) var(--zz) repeat-y,
+           linear-gradient(#000 0 0) 50% 50%/calc(100% - var(--zz)) calc(100% - var(--zz)) no-repeat;
+      -webkit-mask:var(--m); mask:var(--m); }
+    .mount span { position:relative; font:italic 600 64px/1 "Cormorant Garamond", serif; color:var(--paper); }
+    .mount::after { content:""; position:absolute; inset:-6px; pointer-events:none;
+      background: linear-gradient(135deg,var(--ink) 50%,transparent 50%) top left/22px 22px no-repeat,
+                  linear-gradient(225deg,var(--ink) 50%,transparent 50%) top right/22px 22px no-repeat,
+                  linear-gradient(45deg,var(--ink) 50%,transparent 50%) bottom left/22px 22px no-repeat,
+                  linear-gradient(315deg,var(--ink) 50%,transparent 50%) bottom right/22px 22px no-repeat; }
+    .step h3 { font:600 27px/1.15 "Cormorant Garamond", serif; margin-bottom:8px; }
+    .step p { font-size:19px; color:var(--soft); }
+
+    /* films */
+    .films { display:grid; grid-template-columns:repeat(3,1fr); gap:40px; }
+    .film { text-align:center; }
+    .film .frame { border:1px solid var(--ink); padding:8px; }
+    .film img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; filter:grayscale(1) sepia(.25) contrast(1.05); }
+    .film h3 { font:italic 600 27px/1.2 "Cormorant Garamond", serif; margin-top:18px; }
+    .film p { margin-top:2px; }
+
+    .cta { text-align:center; border-top:1px solid var(--ink); }
+    .cta .plate-inner { padding:clamp(40px,6vw,72px) clamp(20px,5vw,64px); }
+    .cta h2 { font-size:clamp(36px,4.4vw,56px); line-height:1.1; margin:16px 0 18px; }
+    .cta p { max-width:32em; margin:0 auto 36px; color:var(--soft); }
+
+    footer { border-top:3px double var(--ink); padding:36px 0; text-align:center; font-size:18px; }
+    footer .brand { justify-content:center; margin-bottom:10px; }
+
+    @media (max-width:900px) {
+      .steps { grid-template-columns:1fr 1fr; row-gap:48px; }
+      .films { grid-template-columns:1fr; max-width:540px; margin:0 auto; }
+    }
+    @media (max-width:560px) {
+      body { font-size:20px; }
+      :root { --hh:72px; }
+      .hero .wrap { padding:0 40px; }
+      nav a:not(:last-child) { display:none; }
+      nav .btn { min-height:46px; padding:0 18px; font-size:16px; }
+      .steps { grid-template-columns:1fr; }
+      .mount { width:62%; }
+      .btn { width:100%; }
+      nav .btn { width:auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#"><span class="seal">M</span><b>MyWay</b></a>
+      <nav aria-label="Main"><a href="#how">How it works</a><a href="#films">Films</a><a href="#cta">For communities</a><a class="btn btn--solid" href="#cta" style="min-height:48px;padding:0 22px;font-size:16px;outline:0">Book a demo</a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <video src="../media/hero.mp4" poster="../media/hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <div class="wrap">
+        <p class="sc">A creative companion for later life</p>
+        <h1 class="display">A lifetime of photos.<br><em>Now a film.</em></h1>
+        <div class="orn">❦</div>
+        <p class="lead" style="margin-top:20px">You talk, Frank listens, and the photographs you've kept for decades become a short film your family will treasure.</p>
+        <div class="actions"><a class="btn btn--solid" href="#cta">Book a demo</a><a class="btn" href="#how">See how it works</a></div>
+      </div>
+    </section>
+
+    <div class="letter">
+      <div class="wrap">
+        <div class="orn">❦</div>
+        <p>After retirement, many people lose their role, their audience and their voice. A lifetime of memories goes untold.</p>
+        <div class="orn">❦</div>
+      </div>
+    </div>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="head"><p class="sc">How it works</p><h2 class="display">From photos to a finished film.</h2></div>
+        <div class="steps">
+          <div class="step"><div class="mount"><span>1</span></div><h3>Choose your photos</h3><p>A wedding, a first home, a summer by the sea.</p></div>
+          <div class="step"><div class="mount"><span>2</span></div><h3>Talk with Frank</h3><p>He asks about each picture. You simply tell the story.</p></div>
+          <div class="step"><div class="mount"><span>3</span></div><h3>Watch them come alive</h3><p>Your voice and photographs, woven into a film.</p></div>
+          <div class="step"><div class="mount"><span>4</span></div><h3>Share it with family</h3><p>Near or far, everyone can watch it together.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="films" style="padding-top:0">
+      <div class="wrap">
+        <div class="head"><div class="orn">❦</div><h2 class="display" style="margin-top:18px">Films made with MyWay.</h2></div>
+        <div class="films">
+          <article class="film"><div class="frame"><img src="../media/film-1.jpg?v=2" alt="A woman with silver hair telling a story at her kitchen table" loading="lazy"></div><h3>The Orchard Years</h3><p class="sc">Tova Friedman, 69</p></article>
+          <article class="film"><div class="frame"><img src="../media/film-2.jpg?v=2" alt="A smiling man holding up an old family photograph" loading="lazy"></div><h3>Letters from Jaffa</h3><p class="sc">Shlomo Peretz, 76</p></article>
+          <article class="film"><div class="frame"><img src="../media/film-3.jpg?v=2" alt="A couple laughing together on their sofa" loading="lazy"></div><h3>Sunday Dances</h3><p class="sc">Dalia &amp; Moshe Avraham, 71 &amp; 74</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta" class="cta">
+      <div class="wrap">
+        <div class="plate"><div class="plate-inner">
+          <p class="sc">For senior living communities</p>
+          <h2 class="display">Bring MyWay to your community.</h2>
+          <p>A studio installation, training for your team and an annual film plan: a meaningful programme for residents, supported from day one.</p>
+          <a class="btn btn--solid" href="#">Book a demo</a>
+        </div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><a class="brand" href="#"><span class="seal">M</span><b>MyWay</b></a><p>Backed by the Israel Innovation Authority</p></div></footer>
+</body>
+</html>

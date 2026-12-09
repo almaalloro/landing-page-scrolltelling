@@ -74,13 +74,15 @@
   }
   root.classList.add('reveal-ready');
 
-  /* How it works — step cards are tied to the scroll itself, not triggered by it.
-     Their slide follows how far the step has come into view, so scrolling fast moves them fast,
-     scrolling slowly moves them slowly, stopping holds them, and scrolling back reverses them.
-     A light, time-based easing keeps it soft rather than jittery. */
+  /* How it works — two layers of motion, both driven straight from the scroll:
+     1. Entry: each card's slide-in follows how far it has come onto the screen (stop = hold, back up = reverse).
+     2. Joystick: the speed and direction of your scroll push the cards and photos while you scroll —
+        cards trail behind like they have a little weight, the photo shifts the other way inside its frame,
+        and the card's text lines trail a touch more. Stop scrolling and everything springs back to rest. */
   const steps = [...document.querySelectorAll('.proc')].map((proc, i) => ({
     proc,
     card: proc.querySelector('.proc__card'),
+    img: proc.querySelector('.proc__crop img'),
     lines: [...proc.querySelectorAll('.proc__card > *')],
     dir: i % 2 === 0 ? 1 : -1, // odd steps come from the right, even from the left
     cur: 0,
@@ -88,41 +90,60 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   if (!steps.length || reduce.matches) return;
 
-  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
   const ease = (t) => 1 - Math.pow(1 - t, 3);
   let slide = 72;
   const readSlide = () => { slide = parseFloat(getComputedStyle(root).getPropertyValue('--card-slide')) || 72; };
   readSlide();
 
+  // joystick strength (px at full push) — raise these to turn it up
+  const PUSH = { card: 22, photo: 14, line: 6 };
+  const GAIN = 0.45;   // how much scroll speed (px/ms) counts as a full push
+  const TAU = 90;      // ms — how quickly entry progress catches up
+  const SPRING = 160;  // ms — how quickly the push follows the scroll and settles back
+
   // progress 0 → 1 as the card's top travels from the bottom of the screen to 45% up it
   const target = (el) => {
     const r = el.getBoundingClientRect();
-    const vh = innerHeight;
-    return clamp((vh - r.top) / (vh * 0.55));
+    return clamp((innerHeight - r.top) / (innerHeight * 0.55));
   };
 
+  let push = 0; // -1 (scrolling up hard) … 0 (at rest) … 1 (scrolling down hard)
+
   const paint = (st) => {
-    const p = st.cur;
-    const c = ease(clamp(p / 0.75));
+    const r = st.card.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > innerHeight + 200) return; // off screen: skip work
+    const c = ease(clamp(st.cur / 0.75));
+    const y = push * PUSH.card;
     st.card.style.opacity = Math.min(1, c * 1.5).toFixed(3);
-    st.card.style.transform = `translate3d(${(st.dir * slide * (1 - c)).toFixed(1)}px, 0, 0)`;
+    st.card.style.transform = `translate3d(${(st.dir * slide * (1 - c)).toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    st.img.style.transform = `translate3d(0, ${(-push * PUSH.photo).toFixed(1)}px, 0) scale(1.06)`;
     st.lines.forEach((el, j) => {
-      const t = ease(clamp((p - 0.3 - j * 0.1) / 0.45));
+      const t = ease(clamp((st.cur - 0.3 - j * 0.1) / 0.45));
+      const ly = 8 * (1 - t) + push * PUSH.line * (1 + j * 0.5);
       el.style.opacity = t.toFixed(3);
-      el.style.transform = `translate3d(0, ${(8 * (1 - t)).toFixed(1)}px, 0)`;
+      el.style.transform = `translate3d(0, ${ly.toFixed(1)}px, 0)`;
     });
   };
 
-  // time-based easing: same feel at 60Hz, 120Hz or a slow device (catches up in ~0.3s)
-  const TAU = 90; // ms
   let raf = 0;
   let last = 0;
+  let lastY = scrollY;
+  let lastScrollAt = 0;
   const tick = (now) => {
     raf = 0;
-    const dt = last ? Math.min(now - last, 250) : 16;
+    const dt = last ? Math.min(now - last, 100) : 16;
     last = now;
+
+    // scroll speed this frame (px/ms) → target push; when the scroll stops, the target falls to 0
+    const v = (scrollY - lastY) / dt;
+    lastY = scrollY;
+    const goalPush = now - lastScrollAt > 80 ? 0 : clamp(v * GAIN, -1, 1);
+    push += (goalPush - push) * (1 - Math.exp(-dt / SPRING));
+    if (Math.abs(push) < 0.002 && goalPush === 0) push = 0;
+
     const k = 1 - Math.exp(-dt / TAU);
-    let moving = false;
+    let moving = push !== 0;
     for (const st of steps) {
       const goal = target(st.card);
       const d = goal - st.cur;
@@ -133,7 +154,7 @@
     if (moving) raf = requestAnimationFrame(tick);
     else last = 0;
   };
-  const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  const kick = () => { lastScrollAt = performance.now(); if (!raf) raf = requestAnimationFrame(tick); };
 
   steps.forEach((st) => { st.cur = target(st.card); paint(st); });
   addEventListener('scroll', kick, { passive: true });

@@ -8,6 +8,7 @@
   --paper: #E4E1DA;
   --soft: #3A4256;
   --line-light: rgba(228, 225, 218, 0.3);
+  --rose: #D8918B; /* tea rose — the quietest colour on the page: tiny details only, never text on light */
   --wrap: 1180px;
   --gut: clamp(22px, 4vw, 40px);
   --hh: 80px; /* fixed header height */
@@ -385,3 +386,13 @@ section { padding: clamp(80px, 10vw, 136px) 0; }
   .reveal-ready .rule-orn[data-reveal]::before,
   .reveal-ready .rule-orn[data-reveal]::after { transform: none; transition: none; }
 }
+
+/* ---------- tea rose: one barely-there detail per section ---------- */
+::selection { background: rgba(216, 145, 139, 0.35); color: inherit; }   /* page: text highlight */
+.nav a:not(.btn):hover { text-decoration-color: var(--rose); }          /* header: hover underline */
+.rule-orn span { border-color: var(--rose); }                             /* hero + Why MyWay: the small diamond */
+.film-line::after { background: var(--rose); }                            /* How it works: the playhead dot */
+.wave i { background: var(--rose); }                                      /* Frank: the little sound wave */
+.play::before { border-left-color: var(--rose); }                         /* Films: the play triangle */
+.tick { border-color: var(--rose); color: var(--rose); }                  /* Communities: the ticks */
+.site-footer { border-top-color: var(--rose); }                           /* footer: the top hairline */
